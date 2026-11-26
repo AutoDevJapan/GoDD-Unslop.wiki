@@ -1,13 +1,12 @@
-# Codex と Claude Code で書く
+Codex や Claude Code の入力欄から、読み手と用件を伝えて下書きを頼めます。このページでは、同僚に領収書の保存先を知らせるチャットを書きます。<a name="codex-と-claude-code-で書く"></a>
 
-同僚への連絡を Codex や Claude Code に頼むときは、相手と用件を伝えてください。下の例では、今月の領収書をどこに保存してほしいかを書きます。
-
-下書きから GoDD Unslop の書き方を使うには、普段使うアプリに Skill を入れてください。
+GoDD Unslop の Skill は、文章を書くときの手順をまとめた `SKILL.md` です。これをアプリで使えるようにしてから、下書きを頼んでください。
 
 ## AIに文章を書いてもらうためのSkillを入れる
 
-アプリが Skill を読むフォルダーを `install-skill` に指定してください。\
-二つのアプリでフォルダーを共有している場合は、共有先を指定して一度だけ実行してください。既にリンクやジャンクションで共有していれば、そのまま使えます。
+普段使う Codex または Claude Code と、[インストール済みの GoDD Unslop](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB)を用意してください。お使いの端末で `install-skill` を実行し、アプリが Skill を読むフォルダーを指定します。
+
+同じフォルダーを両方のアプリで使っている場合は、共有先を指定して一度だけ実行してください。
 
 個別に置く場合、Codex の個人用ルートは `~/.agents/skills`、Claude Code は `~/.claude/skills` です。Codex が既に `~/.codex/skills` などから読み込む設定なら、アプリが見ている保存先を使い、同じ名前の Skill を増やさないでください。
 
@@ -23,12 +22,13 @@ godd-unslop install-skill "$HOME/.agents/skills" # Codex
 godd-unslop install-skill "$HOME/.claude/skills" # Claude Code
 ```
 
-コマンドは指定したフォルダーに `godd-unslop/SKILL.md` を保存します。どちらのアプリにも同じ本文が入ります。\
-同じ内容が入っていればそのまま成功します。違う内容があれば上書きせずにエラーを返します。自分で書き足した部分を控え、[配布される Skill 本文](https://github.com/AutoDevJapan/GoDD-Unslop/blob/main/docs/distribution/godd-unslop-SKILL.md) と見比べてください。
+成功すると、結果の `installed` に保存先の `godd-unslop/SKILL.md` が表示されます。アプリごとに入れた場合も、保存される本文は同じです。
+
+すでに同じ本文が入っていれば、その保存先が表示されます。別の内容のファイルがある場合は、上書きする前にエラーで止まります。自分で書き足した部分を控え、[配布される Skill 本文](https://github.com/AutoDevJapan/GoDD-Unslop/blob/main/docs/distribution/godd-unslop-SKILL.md) と見比べてください。
 
 `install-skill` が変更するのは Skill の保存先だけです。
 
-CLI が使えない環境では、配布されている Skill 本文をいつも使う AI に読ませる方法もあります。
+Web 版など、パソコンに置いた Skill を直接読まない環境では、上の配布ページを開き、`SKILL.md` の本文を会話に貼り付けてから依頼を書いてください。本文を読んでから下書きするよう伝えます。
 
 ## 入力欄で頼む
 

@@ -1,6 +1,6 @@
-# コマンドと MCP
+端末から GoDD Unslop を操作するコマンド（CLI）と、Codex や Claude Code からその機能を呼び出す接続方式（MCP）を説明します。<a name="コマンドと-mcp"></a>
 
-端末から呼ぶときは下のコマンド表を、会話から使うときは [MCP の登録手順](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E3%81%A8MCP#mcp%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E3%81%8B%E3%82%89%E4%BD%BF%E3%81%86) を参照してください。領収書の案内を手元で点検する手順は [文章を点検する](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E6%96%87%E7%AB%A0%E3%82%92%E7%82%B9%E6%A4%9C%E3%81%99%E3%82%8B)、Codex や Claude Code に下書きを頼む手順は [Codex と Claude Code で書く](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/Codex%E3%81%A8Claude-Code%E3%81%A7%E6%9B%B8%E3%81%8F) です。
+端末で初めて試すときは、[インストール](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB)したあと、[文章を点検する](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E6%96%87%E7%AB%A0%E3%82%92%E7%82%B9%E6%A4%9C%E3%81%99%E3%82%8B)で例文と結果を見てください。会話から機能を使うときは [MCP の登録手順](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E3%81%A8MCP#mcp%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E3%81%8B%E3%82%89%E4%BD%BF%E3%81%86)へ進みます。下書きそのものを頼むときは [Codex と Claude Code で書く](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/Codex%E3%81%A8Claude-Code%E3%81%A7%E6%9B%B8%E3%81%8F)を参照してください。
 
 ## 端末で使うコマンド
 
@@ -29,6 +29,8 @@
 
 ## JSONの受け渡し
 
+JSON は、`text` などの項目名と値を組にして渡す形式です。
+
 CLI の `dispatch` では、使う機能を `action` に指定してください。MCP ではツール名で機能を選ぶので、引数のオブジェクトに `action` は入れません。専用の `rewrite`、`style-learn`、`style-review` の JSON にも `action` は不要です。
 
 | `dispatch` の `action` | 必須 | 任意 | MCP ツール |
@@ -45,9 +47,17 @@ CLI の `dispatch` では、使う機能を `action` に指定してください
 
 ## MCPクライアントから使う
 
-インストール済みの `godd-unslop` を、Codex CLI と Claude Code が同じ `serve` 引数で起動します。`serve` は HTTP を使わず、標準入力から MCP の要求が届くまで待機します。端末から単独で起動して表示がなくても、接続するクライアントがなければ通常の状態です。
+GoDD Unslop をインストールし、使いたいアプリを起動できることを端末で確かめてください。それぞれの設定に、実行ファイルの場所と起動時に渡す `serve` を登録します。
 
-正式な Windows 版を確認するときは [同じ実行ファイルで確認する手順](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E5%9B%B0%E3%81%A3%E3%81%9F%E3%81%A8%E3%81%8D%E3%81%AF#windows%E3%81%A7%E5%90%8C%E3%81%98%E5%AE%9F%E8%A1%8C%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E5%8F%97%E3%81%91%E5%85%A5%E3%82%8C%E3%82%8B) で確認した `$unslopExe` を使ってください。普段の導入なら、インストールした `godd-unslop.exe` の絶対パスを `$unslopExe` に入れてください。表の比較結果を CLI とも照合する場合は、正式な配布記録がない通常導入でも、先に `$unslopSha256 = (Get-FileHash -LiteralPath $unslopExe -Algorithm SHA256).Hash` で確認前のハッシュを控えられます。正式配布の受入では、製造・配布記録にある期待値を使います。macOS・Linux の例は標準の Cargo 配置です。異なる場合は、認識された実行ファイルの絶対パスへ置き換えてください。
+この接続方式の `stdio` では、アプリが起動したプログラムに要求を送り、その応答を標準入出力で受け取ります。`serve` を手動で実行すると、アプリからの要求が届くまで表示なしで待機します。
+
+Windows で標準の場所にインストールした場合は、PowerShell で `$unslopExe = Join-Path $HOME '.cargo/bin/godd-unslop.exe'` を実行してください。別の場所に入れた場合は、ドライブ名から始まる実行ファイルのパスを `$unslopExe` に指定してください。
+
+同じ端末で `& $unslopExe --version` を実行し、名前と版が表示されることを確かめてください。macOS・Linux の例でも、標準と違う場所に入れた場合はコマンド内のパスを書き換えてください。
+
+このページの Windows の比較例も実行するなら、`$unslopSha256 = (Get-FileHash -LiteralPath $unslopExe -Algorithm SHA256).Hash` で開始前の値を控えてください。SHA-256 は、ファイルの内容から計算する64桁の照合値です。
+
+正式な Windows 版を配布する前の確認では、[来歴と実行ファイルを照合する手順](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E5%9B%B0%E3%81%A3%E3%81%9F%E3%81%A8%E3%81%8D%E3%81%AF#windows%E3%81%A7%E5%90%8C%E3%81%98%E5%AE%9F%E8%A1%8C%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E5%8F%97%E3%81%91%E5%85%A5%E3%82%8C%E3%82%8B)で確認した `$unslopExe` と、製造・配布記録の期待値を使ってください。
 
 ### Codex CLIへ登録する
 
@@ -71,7 +81,7 @@ codex mcp add godd-unslop -- "$HOME/.cargo/bin/godd-unslop" serve
 codex mcp list
 ```
 
-対話画面で `/mcp` を開き、接続とツール一覧を確認してください。
+登録したプロジェクトとプロファイルで Codex の対話画面を開き、入力欄に `/mcp` と入力してください。`godd-unslop` が接続され、`unslop_compare` などのツール名が表示されれば接続できています。
 
 ### Claude Codeへ登録する
 
@@ -89,7 +99,7 @@ claude mcp add --transport stdio godd-unslop -- "$HOME/.cargo/bin/godd-unslop" s
 claude mcp list
 ```
 
-この例の既定は `local` scope で、現在のプロジェクトから使います。チームで設定を共有する場合は既存の設定と目的を確かめ、公式手順から scope を選んでください。対話画面では `/mcp` を開き、接続とツール一覧を確認してください。
+この例の登録範囲（scope）は `local` で、現在のプロジェクトで自分が使います。チームで設定を共有する場合は既存の設定と目的を確かめ、公式手順から範囲を選んでください。同じプロジェクトの対話画面で `/mcp` と入力し、`godd-unslop` の接続とツール一覧を確認してください。
 
 両方とも `--` の後ろがサーバーのコマンドです。空白のあるパスは一つの引数にし、`serve` は別に渡してください。Windows では `.exe` を指定します。設定ファイルでは実行ファイル名を `command`、`serve` を `args` に書きます。すでに同名の登録があれば、現在の登録先と優先順位を確かめてから、その設定を更新してください。
 
@@ -133,7 +143,7 @@ claude mcp list
 
 ### Windows の CLI とも比べる
 
-同じデータを CLI で渡すため、次を UTF-8（BOM なし）の `compare-request.json` に保存してください。
+同じデータを CLI で渡すため、次を UTF-8（BOM なし）の `compare-request.json` に保存してください。`$unslopExe` と `$unslopSha256` を設定した PowerShell で、そのファイルを保存したフォルダーに移動してからコマンドを実行します。
 
 ```json
 {"action":"compare","original":"3回です。","rewrite":"5回です。"}

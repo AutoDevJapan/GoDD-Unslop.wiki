@@ -1,11 +1,12 @@
-# GoDD Unslop の使い方
+GoDD Unslop は、日本語のメールや案内文で、読み手が迷いそうな箇所とその理由を示すツールです。<a name="godd-unslop-の使い方"></a>
 
-メールの下書きに「既定のフォルダーに保存してください」と書いたら、相手はどのフォルダーを開けばいいでしょうか。GoDD Unslop は、そんな読み返しのきっかけになる言葉を指摘します。
+たとえば「既定のフォルダーに保存してください」と書いたとき、相手に保存先が伝わるかを考えるきっかけになります。
 
-初めて使う方は、[インストール](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB)から始めてください。\
-[文章を点検する](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E6%96%87%E7%AB%A0%E3%82%92%E7%82%B9%E6%A4%9C%E3%81%99%E3%82%8B)では、領収書の保存先を頼むひと言を例に、指摘の読み方を説明しています。
+初めて使うときは、[インストール](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB)から始めてください。続けて[文章を点検する](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E6%96%87%E7%AB%A0%E3%82%92%E7%82%B9%E6%A4%9C%E3%81%99%E3%82%8B)を開くと、領収書の保存先を知らせる一文で、指摘の読み方を試せます。
 
 ## 書きたいものから選ぶ
+
+端末で点検や比較をするときは、GoDD Unslop がパソコンの中で処理します。`rewrite` で改稿を頼むと、原稿と入力した補助情報が ChatGPT に送られます。
 
 - [CodexとClaude Codeで下書きを書く](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/Codex%E3%81%A8Claude-Code%E3%81%A7%E6%9B%B8%E3%81%8F)
 - [手元の原稿をChatGPTで書き直す](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E5%8E%9F%E7%A8%BF%E3%82%92%E6%9B%B8%E3%81%8D%E7%9B%B4%E3%81%99)
