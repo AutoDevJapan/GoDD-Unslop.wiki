@@ -1,6 +1,8 @@
 端末から GoDD Unslop を操作するコマンド（CLI）と、Codex や Claude Code からその機能を呼び出す接続方式（MCP）を説明します。<a name="コマンドと-mcp"></a>
 
-端末で初めて試すときは、[インストール](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB)したあと、[文章を点検する](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E6%96%87%E7%AB%A0%E3%82%92%E7%82%B9%E6%A4%9C%E3%81%99%E3%82%8B)で例文と結果を見てください。会話から機能を使うときは [MCP の登録手順](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E3%81%A8MCP#mcp%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E3%81%8B%E3%82%89%E4%BD%BF%E3%81%86)へ進みます。下書きそのものを頼むときは [Codex と Claude Code で書く](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/Codex%E3%81%A8Claude-Code%E3%81%A7%E6%9B%B8%E3%81%8F)を参照してください。
+端末で初めて試すときは、[インストール](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB)したあと、[文章を点検する](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E6%96%87%E7%AB%A0%E3%82%92%E7%82%B9%E6%A4%9C%E3%81%99%E3%82%8B)で例文と結果を見てください。\
+会話から機能を使うときは [MCP の登録手順](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E3%81%A8MCP#mcp%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E3%81%8B%E3%82%89%E4%BD%BF%E3%81%86)へ進みます。\
+下書きそのものを頼むときは [Codex と Claude Code で書く](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/Codex%E3%81%A8Claude-Code%E3%81%A7%E6%9B%B8%E3%81%8F)を参照してください。
 
 ## 端末で使うコマンド
 
@@ -49,11 +51,14 @@ CLI の `dispatch` では、使う機能を `action` に指定してください
 
 GoDD Unslop をインストールし、使いたいアプリを起動できることを端末で確かめてください。それぞれの設定に、実行ファイルの場所と起動時に渡す `serve` を登録します。
 
-この接続方式の `stdio` では、アプリが起動したプログラムに要求を送り、その応答を標準入出力で受け取ります。`serve` を手動で実行すると、アプリからの要求が届くまで表示なしで待機します。
+この接続方式の `stdio` では、アプリが起動したプログラムに要求を送り、その応答を標準入出力で受け取ります。\
+`serve` を手動で実行すると、アプリからの要求が届くまで表示なしで待機します。
 
-Windows で標準の場所にインストールした場合は、PowerShell で `$unslopExe = Join-Path $HOME '.cargo/bin/godd-unslop.exe'` を実行してください。別の場所に入れた場合は、ドライブ名から始まる実行ファイルのパスを `$unslopExe` に指定してください。
+Windows で標準の場所にインストールした場合は、PowerShell で `$unslopExe = Join-Path $HOME '.cargo/bin/godd-unslop.exe'` を実行してください。\
+別の場所に入れた場合は、ドライブ名から始まる実行ファイルのパスを `$unslopExe` に指定してください。
 
-同じ端末で `& $unslopExe --version` を実行し、名前と版が表示されることを確かめてください。macOS・Linux の例でも、標準と違う場所に入れた場合はコマンド内のパスを書き換えてください。
+同じ端末で `& $unslopExe --version` を実行し、名前と版が表示されることを確かめてください。\
+macOS・Linux の例でも、標準と違う場所に入れた場合はコマンド内のパスを書き換えてください。
 
 このページの Windows の比較例も実行するなら、`$unslopSha256 = (Get-FileHash -LiteralPath $unslopExe -Algorithm SHA256).Hash` で開始前の値を控えてください。SHA-256 は、ファイルの内容から計算する64桁の照合値です。
 
@@ -81,7 +86,8 @@ codex mcp add godd-unslop -- "$HOME/.cargo/bin/godd-unslop" serve
 codex mcp list
 ```
 
-登録したプロジェクトとプロファイルで Codex の対話画面を開き、入力欄に `/mcp` と入力してください。`godd-unslop` が接続され、`unslop_compare` などのツール名が表示されれば接続できています。
+登録したプロジェクトとプロファイルで Codex の対話画面を開き、入力欄に `/mcp` と入力してください。\
+`godd-unslop` が接続され、`unslop_compare` などのツール名が表示されれば接続できています。
 
 ### Claude Codeへ登録する
 
@@ -165,7 +171,8 @@ if ((Get-FileHash -LiteralPath $unslopExe -Algorithm SHA256).Hash -ne $unslopSha
 }
 ```
 
-通常は終了0、`--strict` では同じ比較 JSON と終了1です。入力に不備があれば終了2で理由は標準エラーへ出ます。PowerShell 7.4 以降で外側の `$PSNativeCommandUseErrorActionPreference` が有効でも、上の子スコープでは予定どおりの1を直後に検査できます。変更はそのブロックに限られます。[PowerShell の native 終了コード](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_preference_variables#psnativecommanduseerroractionpreference)
+通常は終了0、`--strict` では同じ比較 JSON と終了1です。\
+入力に不備があれば終了2で理由は標準エラーへ出ます。PowerShell 7.4 以降で外側の `$PSNativeCommandUseErrorActionPreference` が有効でも、上の子スコープでは予定どおりの1を直後に検査できます。変更はそのブロックに限られます。[PowerShell の native 終了コード](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_preference_variables#psnativecommanduseerroractionpreference)
 
 macOS・Linux では、その OS で確認した同じ実行ファイルの絶対パスを引用して `dispatch compare-request.json` と `dispatch compare-request.json --strict` を実行してください。
 

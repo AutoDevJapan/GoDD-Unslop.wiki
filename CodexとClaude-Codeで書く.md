@@ -1,4 +1,5 @@
-Codex や Claude Code の入力欄から、読み手と用件を伝えて下書きを頼めます。このページでは、同僚に領収書の保存先を知らせるチャットを書きます。<a name="codex-と-claude-code-で書く"></a>
+Codex や Claude Code の入力欄から、読み手と用件を伝えて下書きを頼めます。\
+このページでは、同僚に領収書の保存先を知らせるチャットを書きます。<a name="codex-と-claude-code-で書く"></a>
 
 GoDD Unslop の Skill は、文章を書くときの手順をまとめた `SKILL.md` です。これをアプリで使えるようにしてから、下書きを頼んでください。
 
@@ -22,9 +23,11 @@ godd-unslop install-skill "$HOME/.agents/skills" # Codex
 godd-unslop install-skill "$HOME/.claude/skills" # Claude Code
 ```
 
-成功すると、結果の `installed` に保存先の `godd-unslop/SKILL.md` が表示されます。アプリごとに入れた場合も、保存される本文は同じです。
+成功すると、結果の `installed` に保存先の `godd-unslop/SKILL.md` が表示されます。\
+アプリごとに入れた場合も、保存される本文は同じです。
 
-すでに同じ本文が入っていれば、その保存先が表示されます。別の内容のファイルがある場合は、上書きする前にエラーで止まります。自分で書き足した部分を控え、[配布される Skill 本文](https://github.com/AutoDevJapan/GoDD-Unslop/blob/main/docs/distribution/godd-unslop-SKILL.md) と見比べてください。
+すでに同じ本文が入っていれば、その保存先が表示されます。\
+別の内容のファイルがある場合は、上書きする前にエラーで止まります。自分で書き足した部分を控え、[配布される Skill 本文](https://github.com/AutoDevJapan/GoDD-Unslop/blob/main/docs/distribution/godd-unslop-SKILL.md) と見比べてください。
 
 `install-skill` が変更するのは Skill の保存先だけです。
 
@@ -32,7 +35,8 @@ Web 版など、パソコンに置いた Skill を直接読まない環境では
 
 ## 入力欄で頼む
 
-`codex` で対話画面を開いてください。入力欄の最初の行に `$godd-unslop`、次の行に頼みたいことを書いてください。
+`codex` で対話画面を開いてください。\
+入力欄の最初の行に `$godd-unslop`、次の行に頼みたいことを書いてください。
 
 ```text
 $godd-unslop
@@ -47,7 +51,8 @@ Codex は依頼によって Skill を選ぶこともあります。使わせた�
 
 ## 入ったか、使えたか
 
-返ってきた案内を読んで、「経費」という保存先が伝わるかを確かめてください。両方のアプリで使う場合は、同じ依頼をそれぞれの入力欄から送ってください。
+返ってきた案内を読んで、「経費」という保存先が伝わるかを確かめてください。\
+両方のアプリで使う場合は、同じ依頼をそれぞれの入力欄から送ってください。
 
 CodexでSkillの読み込みを確認するには、実行履歴から `godd-unslop/SKILL.md` を開いた箇所を探してください。
 
