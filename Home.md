@@ -1,6 +1,7 @@
-GoDD Unslop は、日本語のメールや案内文で、読み手が迷いそうな箇所とその理由を示すツールです。<a name="godd-unslop-の使い方"></a>
+メールや案内文を送る前に、読み手が迷いそうな言葉を GoDD Unslop で見つけられます。<a name="godd-unslop-の使い方"></a>
 
-たとえば「既定のフォルダーに保存してください」と書いたとき、相手に保存先が伝わるかを考えるきっかけになります。
+たとえば「既定のフォルダーに保存してください」と書くと、「既定」に指摘が出ます。\
+保存先が「経費」フォルダーだと分かっているなら、その名前を書くと初めての人にも伝わります。
 
 初めて使うときは、[インストール](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB)から始めてください。\
 続けて[文章を点検する](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E6%96%87%E7%AB%A0%E3%82%92%E7%82%B9%E6%A4%9C%E3%81%99%E3%82%8B)を開くと、領収書の保存先を知らせる一文で、指摘の読み方を試せます。
@@ -13,8 +14,9 @@ GoDD Unslop は、日本語のメールや案内文で、読み手が迷いそ�
 - [CodexとClaude Codeで下書きを書く](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/Codex%E3%81%A8Claude-Code%E3%81%A7%E6%9B%B8%E3%81%8F)
 - [手元の原稿をChatGPTで書き直す](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E5%8E%9F%E7%A8%BF%E3%82%92%E6%9B%B8%E3%81%8D%E7%9B%B4%E3%81%99)
 - [実際の長文のビフォー・アフターを読む](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E9%95%B7%E6%96%87%E3%81%AE%E6%94%B9%E7%A8%BF%E4%BE%8B)
-- [上司への依頼と同僚へのチャットを書き分ける](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E7%9B%B8%E6%89%8B%E3%81%AB%E5%90%88%E3%82%8F%E3%81%9B%E3%81%A6%E6%9B%B8%E3%81%8F)
+- [同じ依頼をチャットと正式な文書に書き分ける](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E7%9B%B8%E6%89%8B%E3%81%AB%E5%90%88%E3%82%8F%E3%81%9B%E3%81%A6%E6%9B%B8%E3%81%8F)
 - [自分で直した改行を次の原稿に生かす](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E6%94%B9%E8%A1%8C%E3%81%AE%E5%A5%BD%E3%81%BF%E3%82%92%E4%BF%9D%E5%AD%98%E3%81%99%E3%82%8B)
+- [チームで使うときの準備と確認](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/チームで使う)
 
 ## コマンドと資料
 

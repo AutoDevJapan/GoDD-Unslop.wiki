@@ -22,12 +22,12 @@
 | `relationship-delete ID` | 指定した設定を削除し、削除したかを `deleted` に返します。 |
 | `context-for ID [JSON_FILE\|-]`／`rewrite-for ID [JSON_FILE\|-]` | 登録した相手の ID と原稿。前者は `recipient_id`・`context`・`sends_to_ai: false`、後者は改稿結果を返します。 |
 | `serve` | 引数なし。stdio で MCP の要求を待ちます。 |
-| `--version`／`-V`、`--help`／`-h` | 版、または使い方。版指定にほかの引数を加えるとエラーになります。 |
+| `--version`／`-V`、`--help`／`-h` | バージョンか使い方を表示します。`--version` と `-V` に別の引数を足すとエラーになります。 |
 
 入力ファイルは UTF-8 で保存してください。JSON は BOM なしで保存してください。`[FILE|-]` と `[JSON_FILE|-]` は、省略または `-` で標準入力から読みます。
 
 `analyze`、`plan`、`compare`、`features`、`rewrite`、`style-learn`、`style-review`、`dispatch` の結果は標準出力に JSON で出ます。これらのコマンドでは `--json` を省けます。\
-`install-skill`、相手の登録・取得・削除、`context-for`、`rewrite-for` には `--json` を付けないでください。ファイル名やIDの位置に書くと、その文字列が引数として扱われます。版表示とヘルプはテキスト、`serve` は通信に標準入出力を使います。
+`install-skill`、相手の登録・取得・削除、`context-for`、`rewrite-for` には `--json` を付けないでください。ファイル名やIDの位置に書くと、その文字列が引数として扱われます。バージョンとヘルプはそのまま読めるテキストで表示します。`serve` は標準入出力で通信します。
 
 ## JSONの受け渡し
 
@@ -51,13 +51,14 @@ CLI の `dispatch` では、使う機能を `action` に指定してください
 
 GoDD Unslop をインストールし、使いたいアプリを起動できることを端末で確かめてください。それぞれの設定に、実行ファイルの場所と起動時に渡す `serve` を登録します。
 
-この接続方式の `stdio` では、アプリが起動したプログラムに要求を送り、その応答を標準入出力で受け取ります。\
-`serve` を手動で実行すると、アプリからの要求が届くまで表示なしで待機します。
+`stdio` では、アプリが GoDD Unslop を起動し、標準入出力でやり取りします。ネットワークの待受ポートを用意する必要はありません。
+
+`serve` だけを端末で実行すると、要求が届くまで画面に何も表示されません。接続を確かめるには、次の手順で使うアプリに登録してください。
 
 Windows で標準の場所にインストールした場合は、PowerShell で `$unslopExe = Join-Path $HOME '.cargo/bin/godd-unslop.exe'` を実行してください。\
 別の場所に入れた場合は、ドライブ名から始まる実行ファイルのパスを `$unslopExe` に指定してください。
 
-同じ端末で `& $unslopExe --version` を実行し、名前と版が表示されることを確かめてください。\
+同じ端末で `& $unslopExe --version` を実行し、名前とバージョンが表示されることを確かめてください。\
 macOS・Linux の例でも、標準と違う場所に入れた場合はコマンド内のパスを書き換えてください。
 
 このページの Windows の比較例も実行するなら、`$unslopSha256 = (Get-FileHash -LiteralPath $unslopExe -Algorithm SHA256).Hash` で開始前の値を控えてください。SHA-256 は、ファイルの内容から計算する64桁の照合値です。
@@ -126,7 +127,7 @@ claude mcp list
 
 ### 利用できる7機能
 
-このページの [JSON の受け渡し](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E3%81%A8MCP#json%E3%81%AE%E5%8F%97%E3%81%91%E6%B8%A1%E3%81%97) にある7ツールが `tools/list` に出ます。MCP の初期化応答では `serverInfo.name` と `serverInfo.version` を確認してください。`godd-unslop --version` が表示する名前と版に対応します。
+このページの [JSON の受け渡し](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E3%81%A8MCP#json%E3%81%AE%E5%8F%97%E3%81%91%E6%B8%A1%E3%81%97) にある7ツールが `tools/list` に出ます。MCP の初期化応答では `serverInfo.name` と `serverInfo.version` を確認してください。`godd-unslop --version` と同じ名前とバージョンが返ります。
 
 呼び出しに成功すると、応答の `content` に JSON 文字列を入れた text ブロックが返ります。`isError: true` の場合、そのブロックにエラーの説明が入ります。未対応のツール名や、MCP の引数に `action` を含めたときは JSON-RPC の要求エラーになります。
 
@@ -176,7 +177,7 @@ if ((Get-FileHash -LiteralPath $unslopExe -Algorithm SHA256).Hash -ne $unslopSha
 
 macOS・Linux では、その OS で確認した同じ実行ファイルの絶対パスを引用して `dispatch compare-request.json` と `dispatch compare-request.json --strict` を実行してください。
 
-配布受入では、ファイルの SHA-256 を登録と実行の前後で照合してください。両方のホストで `command` がその絶対パス、`args` が `["serve"]` であることも確かめます。記録には実行ファイルの版と配置、ホストとその版、入力、実ツール名と結果、確認日を残してください。一覧、接続、比較、代表改稿は、それぞれ実際に確認した段階まで記録します。
+配布受入では、ファイルの SHA-256 を登録と実行の前後で照合してください。両方のホストで `command` がその絶対パス、`args` が `["serve"]` であることも確かめます。記録には、実行ファイルのバージョンと保存先、利用したアプリとそのバージョン、入力、呼び出したツールの名前、結果、確認日を残してください。一覧、接続、比較、代表改稿は、それぞれ実際に確認した段階まで記録します。
 
 ### MCPから改稿するときのログイン
 
@@ -245,7 +246,7 @@ Codex の `env` は値を指定し、`env_vars = ["GODD_UNSLOP_CODEX"]` は Code
 `project` スコープはプロジェクトの `.mcp.json` を使います。標準のプロファイルでは、`local` と `user` は `~/.claude.json` に保存されます。`local` なら現在のプロジェクト分の登録、`user` ならユーザー共通の登録を確認してください。別のプロファイルを使う場合は、そのプロファイルの設定先を確認してから編集してください。\
 どの登録が有効か特定できなければ、設定を変更する前に[Claude CodeのMCP設定とスコープ](https://code.claude.com/docs/en/mcp)を確認してください。
 
-版と認証は、サーバーが実際に使う OS ユーザー、ホーム、`CODEX_HOME`、実行ファイルで確認してください。独自の `CODEX_HOME` を使っている場合は、同じ値を登録時の `--env` または `env` に指定し、Codex なら `env_vars` で渡せます。API キーや認証ファイルの中身を設定に貼らないでください。変更したらサーバーをホストの手順で再起動し、`/mcp` を開きます。
+バージョンと認証は、サーバーが実際に使う OS ユーザー、ホーム、`CODEX_HOME`、実行ファイルで確認してください。独自の `CODEX_HOME` を使っている場合は、同じ値を登録時の `--env` または `env` に指定し、Codex なら `env_vars` で渡せます。API キーや認証ファイルの中身を設定に貼らないでください。変更したらサーバーをホストの手順で再起動し、`/mcp` を開きます。
 
 `login status` は通常の設定を読み、改稿の `exec` には `--ignore-user-config` が付きます。`cli_auth_credentials_store` の `keyring` や `auto` をユーザー設定でだけ選び、資格情報が OS のストアにしかない場合は、ログイン済みと出ても改稿が既定のファイル保存先を見て失敗することがあります。Windows で別ユーザーやサービスとして起動した場合も、同じパスから同じ資格情報を読めるとは限りません。[Codex の資格情報保存](https://learn.chatgpt.com/docs/auth#credential-storage)
 
