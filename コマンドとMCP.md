@@ -239,7 +239,8 @@ args = ["serve"]
 env = { GODD_UNSLOP_CODEX = "C:/Tools/Codex/codex.exe" }
 ```
 
-Codex の `env` は値を指定し、`env_vars = ["GODD_UNSLOP_CODEX"]` は Codex を起動したローカル環境からその名前の値を渡します。`env_vars` を使う場合は変数を設定した環境から Codex を起動してください。起動後に別のシェルで設定しても届きません。
+Codex の設定で `env` を使う場合は値を直接書きます。`env_vars = ["GODD_UNSLOP_CODEX"]` を使う場合は、Codex を起動した端末から同じ名前の変数を受け取ります。\
+先に端末で変数を設定し、その端末から Codex を起動してください。
 
 **Claude Code** では、別のスコープに同名のサーバーがあると、優先されるスコープの登録が丸ごと使われます。現在のプロジェクトで使われる登録を選び、その `env` の `GODD_UNSLOP_CODEX` を更新してください。[Claude Code のスコープの優先順位](https://code.claude.com/docs/en/mcp#scope-hierarchy-and-precedence)
 
@@ -248,7 +249,7 @@ Codex の `env` は値を指定し、`env_vars = ["GODD_UNSLOP_CODEX"]` は Code
 
 バージョンと認証は、サーバーが実際に使う OS ユーザー、ホーム、`CODEX_HOME`、実行ファイルで確認してください。独自の `CODEX_HOME` を使っている場合は、同じ値を登録時の `--env` または `env` に指定し、Codex なら `env_vars` で渡せます。API キーや認証ファイルの中身を設定に貼らないでください。変更したらサーバーをホストの手順で再起動し、`/mcp` を開きます。
 
-`login status` は通常の設定を読み、改稿の `exec` には `--ignore-user-config` が付きます。`cli_auth_credentials_store` の `keyring` や `auto` をユーザー設定でだけ選び、資格情報が OS のストアにしかない場合は、ログイン済みと出ても改稿が既定のファイル保存先を見て失敗することがあります。Windows で別ユーザーやサービスとして起動した場合も、同じパスから同じ資格情報を読めるとは限りません。[Codex の資格情報保存](https://learn.chatgpt.com/docs/auth#credential-storage)
+`login status` は通常の設定を読み、改稿の `exec` には `--ignore-user-config` が付きます。`cli_auth_credentials_store` の `keyring` や `auto` をユーザー設定でだけ選び、資格情報が OS のストアにしかない場合は、ログイン済みと出ても、改稿が資格情報をファイルで探して失敗することがあります。Windows で別ユーザーやサービスとして起動した場合も、同じパスから同じ資格情報を読めるとは限りません。[Codex の資格情報保存](https://learn.chatgpt.com/docs/auth#credential-storage)
 
 比較が通った後、正式な改稿の受入では、原文と補助設定を送ってよい架空の例で両アプリから `unslop_rewrite` を一度ずつ呼んでください。`rewritten_text` が返ったら、原文の事実と照合してください。`needs_context` の場合は質問だけが返り、その呼び出しでは改稿していません。
 
