@@ -32,6 +32,8 @@ godd-unslop install-skill "$HOME/.claude/skills" # Claude Code
 
 `install-skill` が変更するのは Skill の保存先だけです。
 
+通常の返信を表示前に補正するときは、[返信と送信を自動補正する](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E8%BF%94%E4%BF%A1%E3%81%A8%E9%80%81%E4%BF%A1%E3%82%92%E8%87%AA%E5%8B%95%E8%A3%9C%E6%AD%A3%E3%81%99%E3%82%8B) の手順でアプリを接続してください。
+
 Web 版など、パソコンに置いた Skill を直接読まない環境では、上の配布ページを開き、`SKILL.md` の本文を会話に貼り付けてから依頼を書いてください。本文を読んでから下書きするよう伝えます。
 
 ## 入力欄で頼む
