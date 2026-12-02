@@ -10,8 +10,16 @@ Claude Sonnet 5.5 に2026年12月3日（木）の東京都の天気を尋ねた�
 <table>
 <thead>
 <tr>
-<th scope="col" width="50%"><a name="改稿前"></a>改稿前</th>
-<th scope="col" width="50%"><a name="改稿後"></a>改稿後</th>
+<th scope="col" width="50%">
+
+### 改稿前
+
+</th>
+<th scope="col" width="50%">
+
+### 改稿後
+
+</th>
 </tr>
 </thead>
 <tbody>
