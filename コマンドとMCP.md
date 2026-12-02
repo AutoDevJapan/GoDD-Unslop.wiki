@@ -111,7 +111,9 @@ claude mcp list
 
 この例の登録範囲（scope）は `local` で、現在のプロジェクトで自分が使います。チームで設定を共有する場合は既存の設定と目的を確かめ、公式手順から範囲を選んでください。同じプロジェクトの対話画面で `/mcp` と入力し、`godd-unslop` の接続とツール一覧を確認してください。
 
-両方とも `--` の後ろがサーバーのコマンドです。空白のあるパスは一つの引数にし、`serve` は別に渡してください。Windows では `.exe` を指定します。設定ファイルでは実行ファイル名を `command`、`serve` を `args` に書きます。すでに同名の登録があれば、現在の登録先と優先順位を確かめてから、その設定を更新してください。
+Codex と Claude Code のどちらでも、`--` の後ろに、サーバーを起動するコマンドを書きます。空白のあるパスは一つの引数にまとめ、`serve` は別の引数にしてください。Windows では `.exe` を指定します。
+
+設定ファイルを編集する場合は、実行ファイル名を `command`、`serve` を `args` に書いてください。同名の登録がある場合は、どの登録が使われるか確かめ、その設定を更新します。
 
 ### その他のMCPクライアント
 
@@ -132,7 +134,10 @@ claude mcp list
 
 このページの [JSON の受け渡し](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E3%81%A8MCP#json%E3%81%AE%E5%8F%97%E3%81%91%E6%B8%A1%E3%81%97) にある7ツールが `tools/list` に出ます。MCP の初期化応答では `serverInfo.name` と `serverInfo.version` を確認してください。`godd-unslop --version` と同じ名前とバージョンが返ります。
 
-呼び出しに成功すると、応答の `content` に JSON 文字列を入れた text ブロックが返ります。`isError: true` の場合、そのブロックにエラーの説明が入ります。未対応のツール名や、MCP の引数に `action` を含めたときは JSON-RPC の要求エラーになります。
+応答の `content` にある `text` ブロックを開くと、JSON 文字列で結果を読めます。\
+`isError: true` の場合は、そのブロックにエラーの説明が入ります。
+
+ツール名が未対応の場合や、MCP の引数に `action` を含めた場合は、JSON-RPC が要求のエラーを返します。
 
 ### 両アプリで同じ比較を試す
 
@@ -275,7 +280,9 @@ godd-unslop analyze docs/guide-examples/article.txt --strict
 godd-unslop compare docs/guide-examples/article.txt docs/guide-examples/revised.txt --strict
 ```
 
-Rust から使うなら `analyze`、`plan`、`compare`、`features`、`style::learn`、`style::review`、`rewrite::run` などを呼べます。MCP を使わないライブラリ利用では依存の `default-features = false` を指定できます。配布 CLI のビルドには既定の `mcp` 機能が必要です。
+Rust のコードからは、`analyze`、`plan`、`compare`、`features`、`style::learn`、`style::review`、`rewrite::run` などを呼べます。
+
+MCP を使わずライブラリだけを使う場合は、依存に `default-features = false` を指定できます。配布する CLI をビルドするときは、標準で有効になっている `mcp` 機能が必要です。
 
 ## 開発時のテスト
 
