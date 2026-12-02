@@ -9,6 +9,7 @@
 | コマンド | 渡すもの |
 | --- | --- |
 | `analyze [FILE\|-]` | UTF-8 の本文。見直す箇所と特徴を返します。 |
+| `format [FILE\|-]` | UTF-8 の本文。定型の言い回しなどを端末で補正し、結果を本文として返します。 |
 | `plan [FILE\|-]` | UTF-8 の本文。原文と分析、見直す順番を返します。 |
 | `compare ORIGINAL REWRITE` | 原文と改稿の2つ。どちらか一方だけ `-` で標準入力を使えます。 |
 | `features [FILE\|-]`／`features --catalog` | 本文の特徴を集計します。`--catalog` はファイルなしで定義だけを返します。 |
@@ -17,6 +18,8 @@
 | `rewrite [JSON_FILE\|-]` | `text` と必要な補助設定。改稿時に Codex CLI 経由で ChatGPT へ送ります。 |
 | `dispatch [JSON_FILE\|-]` | `action` を含む JSON。 |
 | `install-skill SKILLS_ROOT` | アプリが読み込む Skill のルート一つ。保存先は `installed` に返ります。 |
+| `install-repo [--check] [REPOSITORY]` | Git リポジトリのルート。プロジェクトの指示を追加します。`--check` は更新が必要なファイルを調べます。 |
+| `uninstall-repo [REPOSITORY]` | Git リポジトリのルート。追加した指示を取り除きます。 |
 | `relationship-put [JSON_FILE\|-]` | 一人分の設定。同じ ID なら更新し、`saved` と `id` を返します。 |
 | `relationship-get ID`、`relationship-list` | 設定を `relationship` に、一覧を `relationships` に返します。DB にない ID の `relationship` は `null` です。 |
 | `relationship-delete ID` | 指定した設定を削除し、削除したかを `deleted` に返します。 |
