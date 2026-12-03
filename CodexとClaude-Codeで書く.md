@@ -27,8 +27,9 @@ godd-unslop install-skill "$HOME/.claude/skills" # Claude Code
 成功すると、結果の `installed` に保存先の `godd-unslop/SKILL.md` が表示されます。\
 アプリごとに入れた場合も、保存される本文は同じです。
 
-すでに同じ本文が入っていれば、その保存先が表示されます。\
-別の内容のファイルがある場合は、上書きする前にエラーで止まります。自分で書き足した部分を控え、[配布される Skill 本文](https://github.com/AutoDevJapan/GoDD-Unslop/blob/main/docs/distribution/godd-unslop-SKILL.md) と見比べてください。
+すでに同じ本文が入っていれば、その保存先が表示されます。別の内容のファイルがある場合は、上書きする前にエラーで止まります。
+
+更新する場合は、アプリが読み込む既存の `godd-unslop/SKILL.md` を別の場所に保存してから、[最新の配布本文](https://github.com/AutoDevJapan/GoDD-Unslop/blob/main/docs/distribution/godd-unslop-SKILL.md)に置き換えてください。自分で書き足した指示があれば、差を見比べて必要な箇所を移します。
 
 `install-skill` が変更するのは Skill の保存先だけです。
 
