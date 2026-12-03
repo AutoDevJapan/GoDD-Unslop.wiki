@@ -14,7 +14,7 @@
 - [CodexとClaude Codeで下書きを書く](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/Codex%E3%81%A8Claude-Code%E3%81%A7%E6%9B%B8%E3%81%8F)
 - [返信と送信を自動補正する](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E8%BF%94%E4%BF%A1%E3%81%A8%E9%80%81%E4%BF%A1%E3%82%92%E8%87%AA%E5%8B%95%E8%A3%9C%E6%AD%A3%E3%81%99%E3%82%8B)
 - [手元の原稿をChatGPTで書き直す](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E5%8E%9F%E7%A8%BF%E3%82%92%E6%9B%B8%E3%81%8D%E7%9B%B4%E3%81%99)
-- [実際の長文のビフォー・アフターを読む](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E9%95%B7%E6%96%87%E3%81%AE%E6%94%B9%E7%A8%BF%E4%BE%8B)
+- [長い回答から質問に不要な内容を省く例を読む](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E9%95%B7%E6%96%87%E3%81%AE%E6%94%B9%E7%A8%BF%E4%BE%8B#東京都の天気を尋ねた例)
 - [同じ依頼をチャットと正式な文書に書き分ける](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E7%9B%B8%E6%89%8B%E3%81%AB%E5%90%88%E3%82%8F%E3%81%9B%E3%81%A6%E6%9B%B8%E3%81%8F)
 - [自分で直した改行を次の原稿に生かす](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E6%94%B9%E8%A1%8C%E3%81%AE%E5%A5%BD%E3%81%BF%E3%82%92%E4%BF%9D%E5%AD%98%E3%81%99%E3%82%8B)
 - [チームで使うときの準備と確認](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/チームで使う)

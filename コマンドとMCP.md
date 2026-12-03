@@ -46,9 +46,11 @@ CLI の `dispatch` では、使う機能を `action` に指定してください
 | `features` | — | `text`（本文があれば `definitions` と `metrics`） | `unslop_features` |
 | `style_learn` | `examples`（`before` と `after` の配列） | `profile` | `unslop_style_learn` |
 | `style_review` | `text`、`profile` | — | `unslop_style_review` |
-| `rewrite` | `text` | `profile`、`preserve`、`context`（オブジェクト） | `unslop_rewrite` |
+| `rewrite` | `text` | `question`（元の質問）、`profile`、`preserve`、`context`（オブジェクト） | `unslop_rewrite` |
 
 `text`、`original`、`rewrite` は文字列です。`preserve` は原文にある文字列の配列、`profile` は学習で返ったオブジェクトです。`rewrite` の `context` は [相手に合わせて書く](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E7%9B%B8%E6%89%8B%E3%81%AB%E5%90%88%E3%82%8F%E3%81%9B%E3%81%A6%E6%9B%B8%E3%81%8F) を参照してください。表にない項目や型が違う値はエラーになります。相手の設定を保存するコマンドは [相手に合わせて書く](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/%E7%9B%B8%E6%89%8B%E3%81%AB%E5%90%88%E3%82%8F%E3%81%9B%E3%81%A6%E6%9B%B8%E3%81%8F) にあります。
+
+`question` は、CLI の `rewrite` と MCP の `unslop_rewrite` に同じように渡せます。元の質問を指定し、回答に不要な説明や見出しを省きます。 [JSON の入力例](https://github.com/AutoDevJapan/GoDD-Unslop/wiki/原稿を書き直す#質問への回答を書き直す)
 
 ## MCPクライアントから使う
 
@@ -268,6 +270,7 @@ Codex の設定で `env` を使う場合は値を直接書きます。`env_vars 
 | 対象 | 上限 |
 | --- | --- |
 | 本文1件 | UTF-8 で128 KiB。比較では原文と改稿のそれぞれに適用します。`format` は2 MiBです。 |
+| 回答の改稿に渡す `question` | 空でない文字列で4,096文字まで。`context.purpose` は文書の目的で200文字までです。 |
 | CLI の入力 JSON | 2 MiB。`relationship-put` は32 KiB、保存する一人分の設定は16 KiBです。 |
 | `analyze`・`style-review` の見直し候補 | それぞれ128件。`findings_limited` を見てください。比較に含まれる原文と改稿の分析にも、それぞれ上限があります。 |
 | 修正例の前後 | 各4,096バイト。空の文や前後が同一の文はエラーになります。 |
