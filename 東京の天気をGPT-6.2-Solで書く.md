@@ -200,7 +200,8 @@ GPT-6.2-Sol が書いた長い回答を、「東京都の明日の天気を教�
 </td>
 <td valign="top">
 
-気象庁が2026年12月2日11時（日本時間）に発表した、2026年12月3日（木）の予報です。 [気象庁「天気予報（東京都）」](https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=130000)
+予報は2026年12月2日11時（日本時間）発表です。\
+[気象庁「天気予報（東京都）」](https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=130000)
 
 </td>
 </tr>
